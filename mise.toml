@@ -1,0 +1,19 @@
+[env]
+_.file = {path = ".env", redact = true }
+pg_version = "18.4"
+
+[tasks.docker-login]
+shell = "sh -c"
+description = "Log in to GHCR"
+run = "printf '%s' \"$GITHUB_TOKEN\" | docker login ghcr.io -u \"$GITHUB_USERNAME\" --password-stdin"
+hide = true
+
+[tasks.build]
+description = "Build the Docker image"
+depends = ["docker-login"]
+run = "docker buildx build --build-arg pg_version=\"$pg_version\" -t ghcr.io/\"$GITHUB_USERNAME\"/postgres-cron:\"$pg_version\" --platform linux/amd64,linux/arm64 ."
+
+[tasks.push]
+description = "Push the Docker image"
+depends = ["docker-login"]
+run = "docker push ghcr.io/\"$GITHUB_USERNAME\"/postgres-cron:\"$pg_version\""
