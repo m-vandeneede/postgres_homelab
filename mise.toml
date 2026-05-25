@@ -11,9 +11,9 @@ hide = true
 [tasks.build]
 description = "Build the Docker image"
 depends = ["docker-login"]
-run = "docker buildx build --build-arg pg_version=\"$pg_version\" -t ghcr.io/\"$GITHUB_USERNAME\"/postgres-cron:\"$pg_version\" --platform linux/amd64,linux/arm64 ."
+run = "docker buildx build --build-arg pg_version=\"$pg_version\" -t ghcr.io/\"$GITHUB_USERNAME\"/postgres-homelab:\"$pg_version\" --platform linux/amd64,linux/arm64 ."
 
 [tasks.push]
 description = "Push the Docker image"
 depends = ["docker-login"]
-run = "docker push ghcr.io/\"$GITHUB_USERNAME\"/postgres-cron:\"$pg_version\""
+run = "docker push ghcr.io/\"$GITHUB_USERNAME\"/postgres-homelab:\"$pg_version\""
